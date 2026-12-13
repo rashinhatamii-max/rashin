@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
+import ScrollHero from '../components/ScrollHero'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import Carousel from '../components/Carousel'
@@ -7,62 +8,15 @@ import ServiceCard from '../components/ServiceCard'
 import Testimonials from '../components/Testimonials'
 import CtaBand from '../components/CtaBand'
 import { services } from '../data/services'
-import { heroStats, pillars, whyPoints, processSteps } from '../data/content'
+import { pillars, whyPoints, processSteps } from '../data/content'
 
 const featured = services.filter((s) => s.featured)
 
 export default function Home() {
   return (
     <>
-      {/* ---------------- Hero ---------------- */}
-      <section className="hero">
-        <div className="hero__media">
-          <img
-            src="/images/hero-port.jpg"
-            alt="Inspection engineer overlooking a container terminal at dusk"
-            fetchPriority="high"
-          />
-        </div>
-        <div className="hero__veil" />
-
-        <div className="hero__content">
-          <span className="eyebrow eyebrow--light eyebrow--center hero__eyebrow">
-            Independent inspection · since 2004
-          </span>
-          <h1>
-            Independent Inspection
-            <br />
-            <span className="accent">&amp; Quality Assurance</span>
-          </h1>
-          <p className="hero__text">
-            Reliable inspection, testing and technical assessment services for industrial
-            equipment, cargo and international trade. Protecting quality, safety and
-            confidence at every stage.
-          </p>
-          <div className="hero__actions">
-            <Link className="btn btn--gold" to="/contact">
-              Request an Inspection
-              <Icon name="arrowRight" size={15} />
-            </Link>
-            <Link className="btn btn--ghost" to="/services">
-              Explore Our Services
-            </Link>
-          </div>
-        </div>
-
-        <div className="hero__stats">
-          <div className="container">
-            <div className="hero__stats-inner">
-              {heroStats.map((stat) => (
-                <div key={stat.label}>
-                  <div className="hero-stat__value">{stat.value}</div>
-                  <div className="hero-stat__label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ---------------- Hero (scroll-controlled film) ---------------- */}
+      <ScrollHero />
 
       {/* ---------------- About ---------------- */}
       <section className="section">
