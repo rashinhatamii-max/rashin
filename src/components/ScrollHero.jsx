@@ -201,7 +201,7 @@ export default function ScrollHero() {
             className="hero__poster"
             src={failed ? FALLBACK_SRC : POSTER_SRC}
             alt="ASTACO inspection engineer overlooking a container terminal at dusk"
-            fetchPriority="high"
+            fetchpriority="high"
           />
           {cinematic && (
             <video
